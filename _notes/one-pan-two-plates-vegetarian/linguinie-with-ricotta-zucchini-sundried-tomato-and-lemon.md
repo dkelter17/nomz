@@ -12,6 +12,7 @@ season: summer
 rating: 1
 category: dinner
 url: "/notes/one-pan-two-plates-vegetarian/linguinie-with-ricotta-zucchini-sundried-tomato-and-lemon.html"
+drive_url: https://drive.google.com/file/d/1yuKRoBj7o17RR-5bduHaOjnp-cGJz4yq/view?usp=sharing
 tags:
 - vegetarian
 - parsley

@@ -239,7 +239,7 @@
     "category": "dinner",
     "url": "/notes/one-pan-two-plates-vegetarian/linguinie-with-ricotta-zucchini-sundried-tomato-and-lemon.html",
     "external_url": "",
-    "drive_url": "",
+    "drive_url": "https://drive.google.com/file/d/1yuKRoBj7o17RR-5bduHaOjnp-cGJz4yq/view?usp=sharing",
     "photo_url": null,
     "photo_path": null,
     "tags": [
@@ -4188,6 +4188,34 @@
     "photo_path": null,
     "tags": [
       "cilantro",
+      "weekday"
+    ],
+    "source_index_title": "New York Times Cooking"
+  },
+  {
+    "title": "Craggy No-Roll Meatballs",
+    "source": "https://cooking.nytimes.com/recipes/793719412-craggy-no-roll-meatballs",
+    "author": "Christian Reynoso",
+    "protein": [
+      "beef"
+    ],
+    "vegetarian": false,
+    "herbs": [
+      "parsley"
+    ],
+    "day_of_week": "weekday",
+    "feeds": 0,
+    "season": "",
+    "rating": 0,
+    "category": "dinner",
+    "url": "/notes/cooking.nytimes.com/craggy-no-roll-meatballs.html",
+    "external_url": "https://cooking.nytimes.com/recipes/793719412-craggy-no-roll-meatballs",
+    "drive_url": "",
+    "photo_url": null,
+    "photo_path": null,
+    "tags": [
+      "beef",
+      "parsley",
       "weekday"
     ],
     "source_index_title": "New York Times Cooking"
