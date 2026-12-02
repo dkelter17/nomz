@@ -5,6 +5,8 @@ require "csv"
 require "fileutils"
 require "json"
 require "jekyll"
+require "open-uri"
+require "tempfile"
 require "uri"
 
 NOMZ_PROD_URL = "https://dkelter17.github.io/nomz"
@@ -20,9 +22,48 @@ SOURCE_SLUGS_TO_TITLES = {
   "www.simplefrenchcooking.com" => "Simple French Cooking",
 }
 
-tsv_db_file_path = ARGV.first
-if tsv_db_file_path.nil? || tsv_db_file_path.empty? || !File.exist?(tsv_db_file_path)
-  abort "script/import-recipe-database <tsv_file_path>"
+USAGE = "script/import-recipe-database <tsv_file_path_or_url>"
+
+# The argument is either a local TSV file or a URL to download one from (e.g. a
+# Google Sheets export URL; the sheet must be viewable by anyone with the link).
+tsv_source = ARGV.first
+abort USAGE if tsv_source.nil? || tsv_source.empty?
+
+# Turn a Google Sheets browser URL (.../edit#gid=123) into its TSV export URL.
+def sheets_export_url(url)
+  match = url.match(%r{\A(https://docs\.google\.com/spreadsheets/d/[^/?#]+)/edit\b})
+  return url unless match
+
+  gid = url[/gid=(\d+)/, 1] || "0"
+  "#{match[1]}/export?format=tsv&gid=#{gid}"
+end
+
+# Download url and return the body as a UTF-8 string, aborting with a friendly
+# message on any failure.
+def download_tsv(url)
+  # URI.open follows redirects, which Google Sheets uses for exports.
+  URI.parse(url).open do |io|
+    # A non-public sheet returns a sign-in HTML page instead of a TSV.
+    if io.content_type.to_s.include?("html")
+      abort "Got an HTML page, not a TSV. Is the sheet viewable by anyone with the link? " \
+        "Use a Google Sheets export URL (.../export?format=tsv&gid=0)."
+    end
+
+    io.read.force_encoding(Encoding::UTF_8)
+  end
+rescue StandardError => e
+  abort "Could not download the recipe TSV: #{e.class}: #{e.message}"
+end
+
+tmp_tsv = nil
+if tsv_source.match?(%r{\Ahttps?://}i)
+  tmp_tsv = Tempfile.new(["nomz-recipe-database", ".tsv"], encoding: "UTF-8")
+  tmp_tsv.write(download_tsv(sheets_export_url(tsv_source)))
+  tmp_tsv.flush
+  tsv_db_file_path = tmp_tsv.path
+else
+  tsv_db_file_path = tsv_source
+  abort USAGE unless File.exist?(tsv_db_file_path)
 end
 
 output_json_file_path = "_data/recipe_database.json"
