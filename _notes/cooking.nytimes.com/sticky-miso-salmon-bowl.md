@@ -25,7 +25,9 @@ source_index_title: New York Times Cooking
 
 Consider these toppings we really like:
 - Furikake
+- Toasted nori sheets
 - Cucumber, thin slices
 - Avocado
 - Julienned carrots
 - Sometimes radishes
+- Chili crisp + mayo mixed together
