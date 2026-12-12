@@ -21,4 +21,11 @@ tags:
 source_index_title: New York Times Cooking
 ---
 
+## Notes
 
+Consider these toppings we really like:
+- Furikake
+- Cucumber, thin slices
+- Avocado
+- Julienned carrots
+- Sometimes radishes
